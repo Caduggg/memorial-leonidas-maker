@@ -68,8 +68,8 @@ document.addEventListener("keydown", event => {
   if (event.key === "ArrowRight") showPhoto(currentPhotoIndex + 1);
 });
 
-// Encaminhamento das homenagens para os contatos configurados
-function sendTribute(method) {
+// Encaminhamento das homenagens somente pelo WhatsApp
+function sendTribute() {
   const name = document.getElementById("tributeName").value.trim();
   const relation = document.getElementById("tributeRelation").value.trim();
   const message = document.getElementById("tributeMessage").value.trim();
@@ -89,18 +89,11 @@ ${message}
 
 Enviado pelo Memorial Digital de Leônidas Maker.`;
 
-  if (method === "whatsapp") {
-    const phone = "5531995120831";
-    const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
-    window.open(url, "_blank", "noopener");
-  } else if (method === "email") {
-    const email = "cadu14gamer@gmail.com";
-    const subject = "Homenagem ao Professor Leônidas Maker";
-    const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-    window.open(url, "_blank", "noopener");
-  }
+  const phone = "5531995357543";
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+  window.open(url, "_blank", "noopener");
 }
 
 document.querySelectorAll("[data-send]").forEach(button => {
-  button.addEventListener("click", () => sendTribute(button.dataset.send));
+  button.addEventListener("click", () => sendTribute());
 });
