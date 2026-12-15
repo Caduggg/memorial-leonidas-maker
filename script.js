@@ -19,7 +19,7 @@ if (menuButton && nav) {
 }
 
 // Galeria e lightbox com navegação entre as fotografias
-const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
+document.querySelector("#gallery").insertAdjacentHTML("beforeend", '<button class="gallery-item gallery-item--portrait" data-caption="Uma lembrança especial compartilhada com uma aluna"><img src="IMG/foto-lembranca-com-aluna.png" alt="Professor Leônidas ao lado de uma jovem em uma selfie" loading="lazy"><span class="gallery-caption">Uma lembrança especial <b>↗</b></span></button><button class="gallery-item gallery-item--portrait" data-caption="Carinho e alegria ao lado das alunas"><img src="IMG/foto-coracao-com-alunas.png" alt="Professor Leônidas e duas alunas formando corações com as mãos" loading="lazy"><span class="gallery-caption">Carinho que fica <b>↗</b></span></button>'); const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = lightbox?.querySelector("figure img");
 const lightboxCaption = lightbox?.querySelector("figcaption");
